@@ -14,13 +14,19 @@ The cat sat on the mat. <end-of-document> The dog ran outside.
 
 This is an illustration, not a required literal separator. Concatenation organizes existing text; it does not discover patterns or train anything by itself. The long sequence is used in manageable chunks rather than passed to the network all at once.
 
-## 2. What patterns are we trying to learn?
+## 2. Decide how to represent the text
+
+> Here we decide how we are going to represent this text.
+
+Now that we have the text, the next question is how to put it into a form a neural network can process. The text contains the patterns we want to learn, but we need a numerical representation of it to use as the network's input. This introduces the next concept: tokenization. Details will be added as I reach them in the video.
+
+## 3. What patterns are we trying to learn?
 
 Text contains regularities: spelling, grammar, common phrases, and relationships between ideas. For example, “The cat sat on the” makes some continuations more plausible than others. There can be several reasonable continuations, rather than one universal answer.
 
 The goal is to learn these statistical relationships so the model can produce plausible continuations, including combinations it has not seen exactly before.
 
-## 3. Train a neural network to model those patterns
+## 4. Train a neural network to model those patterns
 
 My initial intuition is: **we have text with patterns, and we want a neural network to learn to mimic those patterns.** More precisely, a GPT-style model learns to predict the next token from the preceding tokens. Tokens are numerical representations of pieces of text; their details belong in a later note.
 
@@ -32,6 +38,6 @@ This is the learning part of pre-training, following data preparation. It aims t
 
 ## My understanding so far
 
-Prepare useful text, combine it into sequences, and train a neural network to predict how those sequences continue. The data supplies examples; training changes the network so its predictions better reflect the patterns in those examples.
+Prepare useful text, combine it into sequences, decide how to represent it numerically, and train a neural network to predict how those sequences continue. The data supplies examples; training changes the network so its predictions better reflect the patterns in those examples.
 
 Previous: [Pre-training data preparation](pre-training.md).
