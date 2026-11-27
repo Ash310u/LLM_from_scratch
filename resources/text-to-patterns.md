@@ -82,6 +82,27 @@ A byte-sized symbol does not always correspond to a whole character: UTF-8 can u
 
 *Video reference: [Deep Dive into LLMs like ChatGPT, byte grouping around 9:42](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=582s); the symbol-ID and emoji analogy begins around 10:20.*
 
+### Go beyond bytes with Byte Pair Encoding (BPE)
+
+Around 10:00–12:00, the video connects byte-sized symbols to tokenization:
+
+1. **Start with byte IDs:** Each byte is one of 256 possible symbols, labeled `0`–`255`. These numbers identify symbols, like the unique emojis in the earlier analogy.
+2. **Merge common adjacent pairs:** Byte Pair Encoding (BPE) finds frequently occurring pairs of symbols and adds a new symbol representing a selected pair. In the video's example, `[116] [32]` becomes the new symbol `[256]`. The new ID represents both original bytes; it is not itself a byte value.
+3. **Repeat to build larger pieces:** Further merges can combine existing symbols, including symbols created by earlier merges. Each added symbol expands the vocabulary and can shorten sequences containing that pair, while preserving the original text.
+4. **Represent text as tokens:** The resulting text pieces are called tokens, and converting text into their IDs is tokenization. Karpathy gives a GPT-4 tokenizer with **100,277 possible tokens** as an example; vocabulary size is a design choice, not a fixed requirement for every model.
+
+For a simple illustration, suppose the pair `[116] [32]` occurs repeatedly:
+
+```text
+Before: [116] [32] [116] [32] → 4 sequence items
+Merge:  [116] [32] → [256]
+After:  [256] [256]           → 2 sequence items
+```
+
+The new symbol is a reusable label for the pair. The key idea stays the same: **a larger vocabulary can represent the same text with fewer sequence items**. Learning these merge rules is part of building the tokenizer; it is separate from training the neural network to predict tokens.
+
+*Video reference: [Deep Dive into LLMs like ChatGPT, around 10:00–12:00](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=600s).*
+
 ## 3. What patterns are we trying to learn?
 
 Text contains regularities: spelling, grammar, common phrases, and relationships between ideas. For example, “The cat sat on the” makes some continuations more plausible than others. There can be several reasonable continuations, rather than one universal answer.
