@@ -1,6 +1,6 @@
-# From Prepared Text to Learning Patterns
+# Tokenization: From Text to Symbols
 
-These notes capture my current understanding after preparing the pre-training data. They stop at the idea of combining text and teaching a neural network its patterns; later video concepts will be added as I reach them.
+These notes follow the video through approximately 12:00: combining prepared text, representing it as bytes, and using BPE to create token sequences. The final sections preserve my initial motivation for learning text patterns; further details will be added as I reach them.
 
 ## 1. Concatenate the text
 
@@ -18,7 +18,7 @@ This is an illustration, not a required literal separator. Concatenation organiz
 
 > Here we decide how we are going to represent this text.
 
-Now that we have the text, the next question is how to put it into a form a neural network can process. The text contains the patterns we want to learn, but we need a numerical representation of it to use as the network's input. This introduces the next concept: tokenization. Details will be added as I reach them in the video.
+Now that we have the text, the next question is how to put it into a form a neural network can process. The text contains the patterns we want to learn, but we need a numerical representation of it to use as the network's input. This introduces the next concept: tokenization. The sections below build up that representation step by step.
 
 ### One-dimensional means one ordered sequence
 
@@ -103,6 +103,18 @@ The new symbol is a reusable label for the pair. The key idea stays the same: **
 
 *Video reference: [Deep Dive into LLMs like ChatGPT, around 10:00–12:00](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=600s).*
 
+### What was missing: a fixed vocabulary and reversible mapping
+
+The **vocabulary** is the finite set of tokens available to a particular tokenizer. Once its vocabulary and merge rules have been learned, encoding new text uses those existing rules; it does not invent fresh IDs for each new message. Different tokenizers can assign different IDs to the same text piece.
+
+**Encoding** converts text into token IDs. **Decoding** maps those IDs back to their byte sequences and reconstructs the text. Byte-level BPE preserves the original information: fewer sequence items does not mean throwing away letters, spaces, or punctuation.
+
+A token can represent a single byte or a larger byte sequence, such as part of a word, a whole word, or text containing spaces and punctuation. Token boundaries do not have to match word or character boundaries.
+
+The overall path so far is: **prepared text → UTF-8 bytes → BPE token IDs**. Writing every byte out as eight binary digits helps explain the idea, but is not a separate conversion step we must perform before using a tokenizer.
+
+*Supporting clarification: [tiktoken’s explanation of BPE](https://github.com/openai/tiktoken#what-is-bpe-anyway), including its reversible mapping and use of common text pieces.*
+
 ## 3. What patterns are we trying to learn?
 
 Text contains regularities: spelling, grammar, common phrases, and relationships between ideas. For example, “The cat sat on the” makes some continuations more plausible than others. There can be several reasonable continuations, rather than one universal answer.
@@ -111,7 +123,7 @@ The goal is to learn these statistical relationships so the model can produce pl
 
 ## 4. Train a neural network to model those patterns
 
-My initial intuition is: **we have text with patterns, and we want a neural network to learn to mimic those patterns.** More precisely, a GPT-style model learns to predict the next token from the preceding tokens. Tokens are numerical representations of pieces of text; their details belong in a later note.
+My initial intuition is: **we have text with patterns, and we want a neural network to learn to mimic those patterns.** More precisely, a GPT-style model learns to predict the next token from the preceding tokens. Token IDs identify the text pieces described above.
 
 During training, the network makes predictions, compares them with the actual next tokens in the training text, and adjusts its internal numerical parameters to improve future predictions. Repeating this across many examples is how it learns patterns; concatenating text alone does not make that happen.
 

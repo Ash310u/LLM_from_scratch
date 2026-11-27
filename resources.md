@@ -4,4 +4,4 @@ Start with the [main README](README.md) for the project introduction and reading
 
 1. [Overview and starting point](resources/overview.md)
 2. [Pre-training](resources/pre-training.md)
-3. [From prepared text to learning patterns](resources/text-to-patterns.md)
+3. [Tokenization: from text to symbols](resources/tokenization.md)

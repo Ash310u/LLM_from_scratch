@@ -8,7 +8,7 @@ This is a growing record of my understanding of how language models are built, t
 
 1. [Overview and starting point](resources/overview.md) — The guiding video and its scope.
 2. [Pre-training: prepare the data](resources/pre-training.md) — FineWeb, the preprocessing pipeline, and using an existing dataset before building my own.
-3. [From prepared text to learning patterns](resources/text-to-patterns.md) — Concatenation, numerical representation, and the idea of training a neural network to predict text.
+3. [Tokenization: from text to symbols](resources/tokenization.md) — Concatenation, UTF-8, byte IDs, and BPE: representing text as a sequence of tokens.
 
 ## My understanding so far
 

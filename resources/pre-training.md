@@ -31,4 +31,4 @@ These steps aim to produce a more useful training corpus—a collection of text 
 
 I can start with the already prepared FineWeb data available through Hugging Face instead of building the entire collection and cleaning pipeline myself. Later, I can build my own dataset and make my own filtering choices. Preparing a dataset and training a model are separate pieces of work.
 
-Next: [From prepared text to learning patterns](text-to-patterns.md).
+Next: [Tokenization: from text to symbols](tokenization.md).
