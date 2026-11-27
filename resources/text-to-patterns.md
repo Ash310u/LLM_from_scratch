@@ -20,6 +20,29 @@ This is an illustration, not a required literal separator. Concatenation organiz
 
 Now that we have the text, the next question is how to put it into a form a neural network can process. The text contains the patterns we want to learn, but we need a numerical representation of it to use as the network's input. This introduces the next concept: tokenization. Details will be added as I reach them in the video.
 
+### One-dimensional means one ordered sequence
+
+Even if text wraps across rows on a screen, it has a single sequence of positions: first item, second item, third item, and so on. Reading left to right and then continuing on the next line is a way to display that order. The screen layout does not make the underlying sequence two-dimensional; other writing directions can also form an ordered sequence.
+
+### UTF-8, bytes, and bits
+
+UTF-8 encodes Unicode text as bytes. Each byte contains exactly **8 bits**, and each bit is either `0` or `1`. The “8” refers to its 8-bit encoding units, not a limit of eight bits for every character.
+
+- **ASCII** defines 128 values, enough for basic English letters, digits, punctuation, and control characters. It does not cover every language or symbol.
+- **UTF-8** uses **1–4 bytes per Unicode code point**. The ASCII range uses one byte; characters beyond that range need more. A visible character can sometimes contain multiple code points.
+- Eight bits have 256 possible combinations; ASCII's 128 values require only seven bits and use a leading zero when encoded in a UTF-8 byte.
+
+For example:
+
+```text
+A → 01000001                   (1 byte)
+é → 11000011 10101001          (2 bytes)
+```
+
+If we view the encoded bytes as bits, the text becomes one long ordered sequence of zeros and ones. This satisfies the idea of a finite symbol set—just two possible bit symbols—and a one-dimensional sequence. It is one possible representation, not a claim that a GPT-style model must receive individual bits as its input tokens.
+
+*Encoding clarification: [Unicode’s UTF-8 FAQ](https://www.unicode.org/faq/utf_bom.html).*
+
 ## 3. What patterns are we trying to learn?
 
 Text contains regularities: spelling, grammar, common phrases, and relationships between ideas. For example, “The cat sat on the” makes some continuations more plausible than others. There can be several reasonable continuations, rather than one universal answer.
