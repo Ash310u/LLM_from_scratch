@@ -62,6 +62,26 @@ Both express the same text. Larger building blocks can express the same message 
 
 *Video reference: [Deep Dive into LLMs like ChatGPT, around 9:00](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=540s).*
 
+### Group eight bits into one byte-sized symbol
+
+The next idea is to read the UTF-8 representation one byte at a time instead of one bit at a time. UTF-8 already encodes text as bytes; we are changing which unit we treat as a sequence item.
+
+**8 bits = 1 byte.** Each bit has two possibilities, so eight bits have `2⁸ = 256` possible combinations. We can label these combinations with integers from **0 to 255**, inclusive—not 0 to 256.
+
+```text
+Bits:       01001000  01101001
+Byte IDs:   [72]      [105]
+Text:       H         i
+```
+
+Reading individual bits gives 16 sequence items in this example. Reading bytes gives just 2 items. In general, a byte sequence has eight times fewer items than its bit sequence, while the possible symbol set grows from 2 to 256. The underlying text and stored information stay the same.
+
+Treat these numbers as **unique symbol IDs**, rather than quantities: ID 105 is not “more meaningful” than ID 72. Imagine assigning a different emoji to every possible byte value—256 distinct emojis in total. Replacing each byte ID with its assigned emoji would give an equivalent ordered sequence of symbols, provided we keep the mapping.
+
+A byte-sized symbol does not always correspond to a whole character: UTF-8 can use several bytes for one Unicode code point. The emoji analogy labels bytes; it does not mean the original text is being translated into emoji.
+
+*Video reference: [Deep Dive into LLMs like ChatGPT, byte grouping around 9:42](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=582s); the symbol-ID and emoji analogy begins around 10:20.*
+
 ## 3. What patterns are we trying to learn?
 
 Text contains regularities: spelling, grammar, common phrases, and relationships between ideas. For example, “The cat sat on the” makes some continuations more plausible than others. There can be several reasonable continuations, rather than one universal answer.
