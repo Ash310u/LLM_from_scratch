@@ -43,6 +43,25 @@ If we view the encoded bytes as bits, the text becomes one long ordered sequence
 
 *Encoding clarification: [Unicode’s UTF-8 FAQ](https://www.unicode.org/faq/utf_bom.html).*
 
+### Vocabulary size versus sequence length
+
+At around 9:00–9:40 in the video, Karpathy introduces three points:
+
+1. **Two symbols make a very long sequence:** Representing all text using only `0` and `1` requires many individual sequence positions.
+2. **Sequence positions are valuable:** A neural network has limited capacity to process long sequences, so we want to use those positions efficiently.
+3. **More possible symbols can mean fewer sequence items:** Choosing larger building blocks lets us represent the same text with a shorter sequence. This trades a larger vocabulary for a shorter sequence.
+
+Think of spelling everything letter by letter versus using a whole word:
+
+```text
+Letter-sized symbols: [h] [e] [l] [l] [o] → 5 items
+Word-sized symbol:    [hello]             → 1 item
+```
+
+Both express the same text. Larger building blocks can express the same message in fewer steps, but our vocabulary must include those larger blocks. This is an analogy for the trade-off, not a claim that every token is a whole word.
+
+*Video reference: [Deep Dive into LLMs like ChatGPT, around 9:00](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=540s).*
+
 ## 3. What patterns are we trying to learn?
 
 Text contains regularities: spelling, grammar, common phrases, and relationships between ideas. For example, “The cat sat on the” makes some continuations more plausible than others. There can be several reasonable continuations, rather than one universal answer.
