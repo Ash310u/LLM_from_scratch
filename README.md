@@ -1,12 +1,14 @@
 # Deep Dive into LLMs like ChatGPT
 
-My learning notes from [Andrej Karpathy’s Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI), with resources and explanations added as I work through the video.
+My learning notes on how large language models like ChatGPT are built, trained, and used.
+
+Reference video: [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI).
 
 This is a growing record of my understanding of how language models are built, trained, and used.
 
 ## Read in learning order
 
-1. [Overview and starting point](resources/overview.md) — The guiding video and its scope.
+1. [Overview and starting point](resources/overview.md) — The scope and learning sequence.
 2. [Pre-training: prepare the data](resources/pre-training.md) — FineWeb, the preprocessing pipeline, and using an existing dataset before building my own.
 3. [Tokenization: from text to symbols](resources/tokenization.md) — Concatenation, UTF-8, byte IDs, and BPE: representing text as a sequence of tokens.
 4. [Neural network training](resources/neural-network-training.md) — Learning token patterns and introducing training windows.
@@ -18,4 +20,4 @@ First, collect and clean useful text. Then combine it into sequences and decide 
 
 ## How these notes grow
 
-I add resources and explanations in the order I encounter them in the video. Each resource has a short description beside its link. The notes cover my current progress and expand as I learn more.
+I add resources and explanations in the order I learn them. Each resource has a short description beside its link. The notes cover my current progress and expand as I learn more.

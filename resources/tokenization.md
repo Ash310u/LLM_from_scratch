@@ -1,6 +1,6 @@
 # Tokenization: From Text to Symbols
 
-These notes follow the video through approximately 12:00: combining prepared text, representing it as bytes, and using BPE to create token sequences. The final sections preserve my initial motivation for learning text patterns; further details will be added as I reach them.
+These notes explain combining prepared text, representing it as bytes, and using BPE to create token sequences.
 
 ## 1. Concatenate the text
 
@@ -45,7 +45,7 @@ If we view the encoded bytes as bits, the text becomes one long ordered sequence
 
 ### Vocabulary size versus sequence length
 
-At around 9:00–9:40 in the video, Karpathy introduces three points:
+The trade-off has three parts:
 
 1. **Two symbols make a very long sequence:** Representing all text using only `0` and `1` requires many individual sequence positions.
 2. **Sequence positions are valuable:** A neural network has limited capacity to process long sequences, so we want to use those positions efficiently.
@@ -59,8 +59,6 @@ Word-sized symbol:    [hello]             → 1 item
 ```
 
 Both express the same text. Larger building blocks can express the same message in fewer steps, but our vocabulary must include those larger blocks. This is an analogy for the trade-off, not a claim that every token is a whole word.
-
-*Video reference: [Deep Dive into LLMs like ChatGPT, around 9:00](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=540s).*
 
 ### Group eight bits into one byte-sized symbol
 
@@ -80,16 +78,14 @@ Treat these numbers as **unique symbol IDs**, rather than quantities: ID 105 is 
 
 A byte-sized symbol does not always correspond to a whole character: UTF-8 can use several bytes for one Unicode code point. The emoji analogy labels bytes; it does not mean the original text is being translated into emoji.
 
-*Video reference: [Deep Dive into LLMs like ChatGPT, byte grouping around 9:42](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=582s); the symbol-ID and emoji analogy begins around 10:20.*
-
 ### Go beyond bytes with Byte Pair Encoding (BPE)
 
-Around 10:00–12:00, the video connects byte-sized symbols to tokenization:
+Byte-sized symbols lead to tokenization through these steps:
 
 1. **Start with byte IDs:** Each byte is one of 256 possible symbols, labeled `0`–`255`. These numbers identify symbols, like the unique emojis in the earlier analogy.
-2. **Merge common adjacent pairs:** Byte Pair Encoding (BPE) finds frequently occurring pairs of symbols and adds a new symbol representing a selected pair. In the video's example, `[116] [32]` becomes the new symbol `[256]`. The new ID represents both original bytes; it is not itself a byte value.
+2. **Merge common adjacent pairs:** Byte Pair Encoding (BPE) finds frequently occurring pairs of symbols and adds a new symbol representing a selected pair. For example, `[116] [32]` becomes the new symbol `[256]`. The new ID represents both original bytes; it is not itself a byte value.
 3. **Repeat to build larger pieces:** Further merges can combine existing symbols, including symbols created by earlier merges. Each added symbol expands the vocabulary and can shorten sequences containing that pair, while preserving the original text.
-4. **Represent text as tokens:** The resulting text pieces are called tokens, and converting text into their IDs is tokenization. Karpathy gives a GPT-4 tokenizer with **100,277 possible tokens** as an example; vocabulary size is a design choice, not a fixed requirement for every model.
+4. **Represent text as tokens:** The resulting text pieces are called tokens, and converting text into their IDs is tokenization. A GPT-4 tokenizer with **100,277 possible tokens** is one example; vocabulary size is a design choice, not a fixed requirement for every model.
 
 For a simple illustration, suppose the pair `[116] [32]` occurs repeatedly:
 
@@ -100,8 +96,6 @@ After:  [256] [256]           → 2 sequence items
 ```
 
 The new symbol is a reusable label for the pair. The key idea stays the same: **a larger vocabulary can represent the same text with fewer sequence items**. Learning these merge rules is part of building the tokenizer; it is separate from training the neural network to predict tokens.
-
-*Video reference: [Deep Dive into LLMs like ChatGPT, around 10:00–12:00](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=600s).*
 
 ### What was missing: a fixed vocabulary and reversible mapping
 
@@ -117,9 +111,9 @@ The overall path so far is: **prepared text → UTF-8 bytes → BPE token IDs**.
 
 ## 3. Try tokenization
 
-1. [Tiktokenizer](https://tiktokenizer.vercel.app/) — Type text to explore its tokens, token IDs, and token count; select `cl100k_base` to follow the video's example.
+1. [Tiktokenizer](https://tiktokenizer.vercel.app/) — Type text to explore its tokens, token IDs, and token count; select `cl100k_base` to explore that tokenizer.
 
-Try changing spaces or capitalization to see how the tokenization changes. This is the third-party playground shown in the video, built by dqbd.
+Try changing spaces or capitalization to see how the tokenization changes. This third-party playground is built by dqbd.
 
 ## My understanding so far
 

@@ -1,16 +1,14 @@
 # Neural Network Internals
 
-These notes cover the neural network internals introduced around 20:00–23:00: token inputs, adjustable parameters, and the mathematical computation that produces predictions.
+These notes cover neural network internals: token inputs, adjustable parameters, and the mathematical computation that produces predictions.
 
-![Karpathy's neural network internals diagram: token sequence x and weights w enter a giant mathematical expression that outputs 100,277 numbers.](images/neural-network-internals.png)
-
-*Screenshot supplied from Andrej Karpathy's Deep Dive into LLMs like ChatGPT.*
+![Neural network internals diagram: token sequence x and weights w enter a giant mathematical expression that outputs 100,277 numbers.](images/neural-network-internals.png)
 
 ## 1. Input: a sequence of token IDs
 
 The input, labeled **x**, is the context token sequence. The screenshot uses four token IDs: `[91, 860, 287, 11579]`. These are symbol labels, not numerical quantities describing the text.
 
-The network accepts sequences up to its chosen **maximum context length**. Karpathy uses roughly 8,000 tokens as an example. Very long sequences are expensive to process, so we set a practical limit; 8,000 is not a universal limit for all models.
+The network accepts sequences up to its chosen **maximum context length**. For example, a model might use a limit of roughly 8,000 tokens. Very long sequences are expensive to process, so we set a practical limit; 8,000 is not a universal limit for all models.
 
 ## 2. Parameters: the network's adjustable numbers
 
@@ -23,8 +21,6 @@ Unlike token IDs, these values are quantities that affect the calculation. Train
 The central box combines the input **x** with the weights **w** through a large mathematical computation. Its output supplies a number for each possible next token—**100,277** in this tokenizer's example—used to obtain the next-token probabilities discussed in the training notes.
 
 The key distinction is: **the context supplies the current text; the weights control how the network transforms that context into predictions.** This section begins explaining the internals; further details will be added as I reach them.
-
-*Video reference: [Deep Dive into LLMs like ChatGPT, neural network internals around 20:12](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=1212s).*
 
 ## 4. What does “a large mathematical expression” mean?
 
@@ -68,8 +64,6 @@ The same input now gives a different output because a weight changed. These are 
 
 A large network connects many calculations, feeding intermediate results into further calculations. Our toy formula produces one number; the language model ultimately produces a score for each possible next token, then converts those scores into probabilities.
 
-Karpathy compares parameters to knobs on a DJ mixer: changing their settings changes the output. Training repeatedly adjusts these settings so predictions better reflect the training data. **Architecture defines how the calculations connect; training adjusts the parameter values within that structure.** Researchers seek structures that can represent useful patterns, can be optimized effectively, and can run efficiently in parallel.
-
-*Video reference: [Deep Dive into LLMs like ChatGPT, parameter settings and mathematical expressions around 21:00–23:00](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=1260s).*
+Parameters are like knobs on a DJ mixer: changing their settings changes the output. Training repeatedly adjusts these settings so predictions better reflect the training data. **Architecture defines how the calculations connect; training adjusts the parameter values within that structure.** Researchers seek structures that can represent useful patterns, can be optimized effectively, and can run efficiently in parallel.
 
 Previous: [Neural network training](neural-network-training.md).
