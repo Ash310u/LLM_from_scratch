@@ -77,3 +77,5 @@ Think of practising many questions together, learning from the mistakes, and rep
 *Video reference: [Deep Dive into LLMs like ChatGPT, parallel training and repeated updates around 19:23–20:00](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=1163s).*
 
 Previous: [Tokenization](tokenization.md).
+
+Next: [Neural network internals](neural-network-internals.md).
