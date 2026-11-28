@@ -115,24 +115,16 @@ The overall path so far is: **prepared text → UTF-8 bytes → BPE token IDs**.
 
 *Supporting clarification: [tiktoken’s explanation of BPE](https://github.com/openai/tiktoken#what-is-bpe-anyway), including its reversible mapping and use of common text pieces.*
 
-## 3. What patterns are we trying to learn?
+## 3. Try tokenization
 
-Text contains regularities: spelling, grammar, common phrases, and relationships between ideas. For example, “The cat sat on the” makes some continuations more plausible than others. There can be several reasonable continuations, rather than one universal answer.
+1. [Tiktokenizer](https://tiktokenizer.vercel.app/) — Type text to explore its tokens, token IDs, and token count; select `cl100k_base` to follow the video's example.
 
-The goal is to learn these statistical relationships so the model can produce plausible continuations, including combinations it has not seen exactly before.
-
-## 4. Train a neural network to model those patterns
-
-My initial intuition is: **we have text with patterns, and we want a neural network to learn to mimic those patterns.** More precisely, a GPT-style model learns to predict the next token from the preceding tokens. Token IDs identify the text pieces described above.
-
-During training, the network makes predictions, compares them with the actual next tokens in the training text, and adjusts its internal numerical parameters to improve future predictions. Repeating this across many examples is how it learns patterns; concatenating text alone does not make that happen.
-
-This is the learning part of pre-training, following data preparation. It aims to model how text continues, although models can also memorize some training examples.
-
-*Technical clarification checked against [Hugging Face’s causal language modeling documentation](https://huggingface.co/docs/transformers/v4.40.0/tasks/language_modeling), which describes next-token prediction and grouping concatenated token sequences into training blocks.*
+Try changing spaces or capitalization to see how the tokenization changes. This is the third-party playground shown in the video, built by dqbd.
 
 ## My understanding so far
 
 Prepare useful text, combine it into sequences, decide how to represent it numerically, and train a neural network to predict how those sequences continue. The data supplies examples; training changes the network so its predictions better reflect the patterns in those examples.
 
 Previous: [Pre-training data preparation](pre-training.md).
+
+Next: [Neural network training](neural-network-training.md).
