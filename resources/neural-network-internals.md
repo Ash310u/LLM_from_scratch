@@ -66,4 +66,10 @@ A large network connects many calculations, feeding intermediate results into fu
 
 Parameters are like knobs on a DJ mixer: changing their settings changes the output. Training repeatedly adjusts these settings so predictions better reflect the training data. **Architecture defines how the calculations connect; training adjusts the parameter values within that structure.** Researchers seek structures that can represent useful patterns, can be optimized effectively, and can run efficiently in parallel.
 
+## Resources
+
+1. [LLM Visualization — Brendan Bycroft](https://bbycroft.net/llm) — An interactive 3D visualization of a working GPT-style Transformer that lets you explore how information flows through the network during inference.
+
+The architecture is the kind used in production language models; the working demo is a tiny educational network, rather than a full production-scale model.
+
 Previous: [Neural network training](neural-network-training.md).
