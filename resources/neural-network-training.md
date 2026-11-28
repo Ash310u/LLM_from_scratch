@@ -1,6 +1,6 @@
 # Neural Network Training
 
-After preparing and tokenizing the text, the next step is to train a neural network to learn how tokens follow one another. These notes cover the introduction reached around 15:17–15:40, alongside my earlier intuition about learning patterns.
+After preparing and tokenizing the text, the next step is to train a neural network to learn how tokens follow one another. These notes cover the introduction reached around 15:17–16:00, alongside my earlier intuition about learning patterns.
 
 ## 1. What patterns are we trying to learn?
 
@@ -10,7 +10,7 @@ The goal is to learn these statistical relationships so the model can produce pl
 
 ## 2. Train a neural network to model those patterns
 
-My initial intuition is: **we have text with patterns, and we want a neural network to learn to mimic those patterns.** More precisely, a GPT-style model learns to predict the next token from the preceding tokens. Token IDs identify the text pieces described above.
+My initial intuition is: **we have text with patterns, and we want a neural network to learn to mimic those patterns.** More precisely, a GPT-style model learns to predict the next token from the preceding tokens. Token IDs identify the text pieces described in the tokenization notes.
 
 During training, the network makes predictions, compares them with the actual next tokens in the training text, and adjusts its internal numerical parameters to improve future predictions. Repeating this across many examples is how it learns patterns; concatenating text alone does not make that happen.
 
@@ -20,7 +20,13 @@ This is the learning part of pre-training, following data preparation. It aims t
 
 ## 3. Take windows from the token sequence
 
-The dataset is a long sequence of token IDs. Training uses sections of this sequence, called windows, as examples for learning the statistical relationships between tokens. This is the starting idea; further details will be added as I reach them in the video.
+The dataset is an enormous sequence of token IDs. A **token window** is a smaller, consecutive section taken from that sequence as a training example.
+
+- **Sample different sections:** Choose windows from different places in the dataset, fairly randomly. The selection is random; the tokens inside each window stay in their original order.
+- **Learn relationships:** These examples help the network learn the statistical patterns of how tokens follow one another.
+- **Limit the window length:** We choose a maximum number of tokens per window because processing very long sequences is computationally expensive. Around this point, Karpathy introduces 8,000 tokens as an illustrative window size, rather than a universal requirement.
+
+Think of choosing a passage from a huge book: study a manageable stretch of consecutive text rather than the entire book at once. Further training details will be added as I reach them in the video.
 
 *Video reference: [Deep Dive into LLMs like ChatGPT, training introduction around 15:17](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=917s).*
 
