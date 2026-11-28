@@ -1,6 +1,6 @@
 # Neural Network Training
 
-After preparing and tokenizing the text, the next step is to train a neural network to learn how tokens follow one another. These notes cover the introduction reached around 15:17–19:00, with a clarification of parallel training introduced just after 19:00, alongside my earlier intuition about learning patterns.
+After preparing and tokenizing the text, the next step is to train a neural network to learn how tokens follow one another. These notes cover the video from around 15:17–20:00, alongside my earlier intuition about learning patterns.
 
 ## 1. What patterns are we trying to learn?
 
@@ -63,5 +63,17 @@ Each position predicts the next token using only its preceding context; it canno
 So “adjusting all the tokens” means learning from many token positions. It does not mean changing the tokens themselves or assigning one permanent probability to each token. Probabilities depend on the context. Across many batches, the network learns from different parts of the dataset.
 
 *Clarification reference: [Karpathy's explanation of parallel training around 19:23](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=1163s).*
+
+## 7. Repeat batch updates to learn the dataset's patterns
+
+Around 19:00–20:00, Karpathy connects the small prediction example to the overall training process:
+
+1. **Learn from many positions:** Each sampled window supplies multiple next-token prediction exercises, rather than only one prediction after four context tokens.
+2. **Process batches in parallel:** Calculate many predictions together across a batch of windows, then combine their errors to update the shared network parameters.
+3. **Repeat the updates:** Across training, the predicted probabilities become more consistent with the statistical patterns of how tokens follow one another in the dataset.
+
+Think of practising many questions together, learning from the mistakes, and repeating. The dataset contributes through many batches over time—not all in a single update. This is how repeated small adjustments build a model of the text's patterns.
+
+*Video reference: [Deep Dive into LLMs like ChatGPT, parallel training and repeated updates around 19:23–20:00](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=1163s).*
 
 Previous: [Tokenization](tokenization.md).
